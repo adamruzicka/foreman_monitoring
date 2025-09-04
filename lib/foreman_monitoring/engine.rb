@@ -90,6 +90,7 @@ module ForemanMonitoring
       ::Host::Managed.prepend(ForemanMonitoring::HostExtensions)
       ::Hostgroup.include(ForemanMonitoring::HostgroupExtensions)
       ::HostsController.prepend(ForemanMonitoring::HostsControllerExtensions)
+      ::SmartProxy.include(ForemanMonitoring::SmartProxyExtensions)
     rescue StandardError => e
       Rails.logger.warn "ForemanMonitoring: skipping engine hook (#{e})"
     end
